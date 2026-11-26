@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="知屿，敖广川">
+  <rect width="64" height="64" rx="8" fill="#20352c"/>
+  <circle cx="45" cy="18" r="7" fill="#e56743"/>
+  <path d="M10 43c8-10 14-10 22 0s14 10 22 0" fill="none" stroke="#f3efe5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M12 51h40" stroke="#a9bda8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M18 31V17h17" fill="none" stroke="#f3efe5" stroke-width="4" stroke-linecap="square"/>
+</svg>

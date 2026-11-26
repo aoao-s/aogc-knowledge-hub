@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="知屿，敖广川的本地优先个人知识工作台。">
+  <title>知屿 · 敖广川的个人知识工作台</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="paper-grid" aria-hidden="true"></div>
+  <aside class="rail">
+    <a class="brand" href="#ask" aria-label="知屿首页">
+      <img src="/static/mark.svg" alt="" width="42" height="42">
+      <span><strong>知屿</strong><small>AOGC ATLAS</small></span>
+    </a>
+    <nav class="navigation" aria-label="主导航">
+      <button class="nav-item active" data-view="ask"><span>01</span>研究问答</button>
+      <button class="nav-item" data-view="documents"><span>02</span>知识档案</button>
+      <button class="nav-item" data-view="memory"><span>03</span>长期记忆</button>
+      <button class="nav-item" data-view="evaluation"><span>04</span>质量评测</button>
+    </nav>
+    <div class="rail-note">
+      <span class="local-dot"></span>
+      <p>本地运行<br>证据优先<br>记忆可控</p>
+    </div>
+    <footer>
+      <span>DESIGNED FOR</span>
+      <strong>敖广川</strong>
+      <small>VERSION 1.0.0 · 2026</small>
+    </footer>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL KNOWLEDGE ATLAS</p>
+        <p class="owner">敖广川的个人知识工作台</p>
+      </div>
+      <div class="health"><span id="health-dot"></span><span id="health-text">正在连接</span></div>
+    </header>
+
+    <section class="stats" aria-label="工作台统计">
+      <div><strong id="stat-documents">0</strong><span>知识档案</span></div>
+      <div><strong id="stat-chunks">0</strong><span>证据切片</span></div>
+      <div><strong id="stat-memories">0</strong><span>长期记忆</span></div>
+      <div><strong id="stat-runs">0</strong><span>研究轨迹</span></div>
+    </section>
+
+    <section class="view active" id="view-ask" aria-labelledby="ask-title">
+      <div class="hero">
+        <div class="hero-index">Q / A</div>
+        <div>
+          <p class="section-kicker">GROUNDED RESEARCH</p>
+          <h1 id="ask-title">让每一次回答，<br><em>都有来处。</em></h1>
+        </div>
+        <p class="hero-copy">把分散的笔记变成可检索的证据，让规划、检索、撰写与审核围绕同一个问题协作。</p>
+      </div>
+
+      <form id="ask-form" class="question-box">
+        <label for="question">今天想研究什么？</label>
+        <textarea id="question" rows="3" minlength="2" maxlength="4000" required placeholder="例如：知屿如何融合两种检索信号？"></textarea>
+        <div class="question-actions">
+          <div class="examples">
+            <button type="button" class="example" data-question="知屿如何融合两种检索信号？">检索机制</button>
+            <button type="button" class="example" data-question="记住：我偏好简洁且带引用的回答">记住偏好</button>
+            <button type="button" class="example" data-question="知屿有哪些质量保障机制？">质量保障</button>
+          </div>
+          <button class="primary" id="ask-submit" type="submit">开始研究 <span>↗</span></button>
+        </div>
+      </form>
+
+      <div class="research-grid">
+        <article class="answer-panel">
+          <header class="panel-heading">
+            <div><span class="section-number">A</span><h2>研究结论</h2></div>
+            <span id="review-badge" class="badge">等待提问</span>
+          </header>
+          <div id="answer" class="answer empty-state">
+            <span class="empty-mark">“</span>
+            <p>答案不会凭空出现。<br>导入资料后，这里将展示带编号的原文证据。</p>
+          </div>
+          <div id="citations" class="citations"></div>
+        </article>
+        <aside class="trace-panel">
+          <header class="panel-heading">
+            <div><span class="section-number">T</span><h2>协作轨迹</h2></div>
+          </header>
+          <ol id="steps" class="steps">
+            <li class="muted">规划员、检索员、撰写员与审核员将在这里留下执行记录。</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-documents" aria-labelledby="documents-title">
+      <div class="view-heading">
+        <div><p class="section-kicker">KNOWLEDGE ARCHIVE</p><h1 id="documents-title">知识档案</h1></div>
+        <button id="load-demo" class="secondary" type="button">导入示例手册</button>
+      </div>
+      <div class="archive-layout">
+        <form id="document-form" class="editor-card">
+          <div class="form-heading"><span>NEW DOCUMENT</span><strong>录入一段长期有价值的知识</strong></div>
+          <label for="document-title">标题</label>
+          <input id="document-title" maxlength="120" required placeholder="清晰的档案标题">
+          <label for="document-source">来源标记</label>
+          <input id="document-source" maxlength="240" value="敖广川的个人笔记">
+          <label for="document-content">正文</label>
+          <textarea id="document-content" rows="12" required placeholder="支持纯文本与 Markdown 文本，保存后自动分块并建立混合索引。"></textarea>
+          <button class="primary" type="submit">归档并建立索引 <span>＋</span></button>
+        </form>
+        <div>
+          <div class="list-caption"><span>档案目录</span><span id="document-count">0 项</span></div>
+          <div id="document-list" class="document-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-memory" aria-labelledby="memory-title">
+      <div class="view-heading">
+        <div><p class="section-kicker">CONSENTED MEMORY</p><h1 id="memory-title">记住什么，由你决定。</h1></div>
+      </div>
+      <div class="memory-intro">
+        <p>短期会话只负责衔接上下文；长期记忆必须主动添加，或在问答中明确说“记住”。每条记忆都可随时删除。</p>
+      </div>
+      <div class="memory-layout">
+        <form id="memory-form" class="editor-card compact">
+          <div class="form-heading"><span>NEW MEMORY</span><strong>添加偏好、事实或目标</strong></div>
+          <label for="memory-kind">类型</label>
+          <select id="memory-kind"><option value="preference">偏好</option><option value="fact">事实</option><option value="goal">目标</option></select>
+          <label for="memory-content">内容</label>
+          <textarea id="memory-content" rows="4" required minlength="2" placeholder="例如：我偏好先给结论，再列证据"></textarea>
+          <button class="primary" type="submit">写入长期记忆 <span>＋</span></button>
+        </form>
+        <div>
+          <div class="list-caption"><span>记忆清单</span><span id="memory-count">0 项</span></div>
+          <div id="memory-list" class="memory-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-evaluation" aria-labelledby="evaluation-title">
+      <div class="view-heading">
+        <div><p class="section-kicker">REPRODUCIBLE QUALITY</p><h1 id="evaluation-title">不是感觉更好，<br>而是指标更好。</h1></div>
+        <button id="fill-evaluation" class="secondary" type="button">填入示例用例</button>
+      </div>
+      <div class="evaluation-layout">
+        <form id="evaluation-form" class="editor-card">
+          <div class="form-heading"><span>EVALUATION SET</span><strong>JSON 评测用例</strong></div>
+          <label for="evaluation-cases">问题、期望文档与关键词</label>
+          <textarea id="evaluation-cases" class="code-input" rows="15" required spellcheck="false"></textarea>
+          <button class="primary" type="submit">运行离线评测 <span>→</span></button>
+        </form>
+        <div class="metrics-panel">
+          <div class="metric-grid">
+            <div><span>检索命中率</span><strong id="metric-hit">—</strong></div>
+            <div><span>倒数排名均值</span><strong id="metric-mrr">—</strong></div>
+            <div><span>引用覆盖率</span><strong id="metric-citation">—</strong></div>
+            <div><span>关键词覆盖率</span><strong id="metric-keyword">—</strong></div>
+          </div>
+          <div id="evaluation-details" class="evaluation-details"><p class="muted">运行后展示逐题结果与延迟。所有计算均在本地完成。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="evidence-dialog">
+    <div class="dialog-top"><span>ORIGINAL EVIDENCE</span><button id="close-dialog" aria-label="关闭">×</button></div>
+    <h2 id="evidence-title"></h2>
+    <p id="evidence-meta" class="evidence-meta"></p>
+    <blockquote id="evidence-text"></blockquote>
+    <footer>知屿 · 敖广川</footer>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

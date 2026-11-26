@@ -1,0 +1,3 @@
+{"question":"知屿如何融合两种检索信号？","expected_document":"知屿使用手册","expected_keywords":["BM25","倒数排名融合"]}
+{"question":"长期记忆如何写入？","expected_document":"知屿使用手册","expected_keywords":["主动","记住"]}
+{"question":"审核员负责什么？","expected_document":"知屿使用手册","expected_keywords":["引用"]}
